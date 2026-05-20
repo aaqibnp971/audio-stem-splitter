@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R13 Labs — Audio Stem Splitter</title>
+  <link rel="icon" href="/static/r13-labs-logo.jpeg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <img src="/static/r13-labs-logo.jpeg" alt="R13 Labs" class="logo" />
+    <span class="device-badge" id="deviceBadge">connecting…</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Audio Stem Splitter</h1>
+      <p class="subtitle">
+        Upload a track and separate it into six isolated stems — vocals, drums,
+        bass, guitar, piano and other. Powered by HTDemucs for the Prism engine.
+      </p>
+    </section>
+
+    <!-- Upload -->
+    <section class="card" id="uploadCard">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="audio/*" hidden />
+        <svg class="dz-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 32V14M24 14l-7.5 7.5M24 14l7.5 7.5" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 30v3.5A6.5 6.5 0 0015.5 40h17A6.5 6.5 0 0039 33.5V30"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <p class="dz-title">Drag &amp; drop an audio file</p>
+        <p class="dz-sub">
+          or <button type="button" class="link-btn" id="browseBtn">browse files</button>
+          &nbsp;·&nbsp; MP3, WAV, FLAC, M4A, AAC
+        </p>
+      </div>
+
+      <div class="file-row hidden" id="fileRow">
+        <div class="file-meta">
+          <span class="file-name" id="fileName"></span>
+          <span class="file-size" id="fileSize"></span>
+        </div>
+        <button type="button" class="ghost-btn" id="clearBtn">Remove</button>
+      </div>
+
+      <button type="button" class="primary-btn" id="splitBtn" disabled>
+        Split into Stems
+      </button>
+    </section>
+
+    <!-- Progress -->
+    <section class="card hidden" id="progressCard">
+      <div class="progress-head">
+        <span id="progressLabel">Processing…</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <ul class="stem-checklist" id="stemChecklist"></ul>
+    </section>
+
+    <!-- Results -->
+    <section class="card hidden" id="resultsCard">
+      <div class="results-head">
+        <h2>Stems ready</h2>
+        <button type="button" class="ghost-btn" id="againBtn">Split another</button>
+      </div>
+      <div class="stem-grid" id="stemGrid"></div>
+    </section>
+
+    <!-- Error -->
+    <section class="card error-card hidden" id="errorCard">
+      <p id="errorMsg"></p>
+      <button type="button" class="ghost-btn" id="errorRetryBtn">Try again</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>R13 Labs · Prism Engine</span>
+    <span id="footerModel"></span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Core separation backend — Meta's HTDemucs.
+demucs>=4.0.0
+
+# REST API layer.
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Audio I/O and format normalization.
+torchaudio
+ffmpeg-python
+# soundfile is the WAV read/write backend for torchaudio — torchaudio 2.x ships
+# no built-in backend on Windows, so torchaudio.load/save require it.
+soundfile
+
+# NOTE: `torch` is pulled in transitively by demucs/torchaudio. For NVIDIA GPU
+# acceleration you must install the CUDA build of torch FIRST, from PyTorch's
+# own index — see README.md ("GPU setup"). Installing this file alone yields a
+# CPU-only torch on Windows.
